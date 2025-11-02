@@ -1,0 +1,41 @@
+@model IEnumerable<ReceitasMVC.Models.Receita>
+@{
+    ViewData["Title"] = "Lista de Receitas";
+}
+
+<h1>Lista de Receitas</h1>
+
+<form class="row g-2" asp-action="Index" method="get">
+    <div class="col-auto">
+        <input class="form-control" type="text" name="busca" placeholder="Pesquisar por nome..." />
+    </div>
+    <div class="col-auto">
+        <button class="btn btn-primary" type="submit">Buscar</button>
+        <a asp-action="Create" class="btn btn-success">Nova Receita</a>
+    </div>
+</form>
+
+<table class="table table-striped mt-3">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Categoria</th>
+            <th>Data</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var r in Model)
+    {
+        <tr>
+            <td>@r.Nome</td>
+            <td>@r.Categoria</td>
+            <td>@r.DataCriacao.ToString("dd/MM/yyyy")</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@r.Id" class="btn btn-warning btn-sm">Editar</a>
+                <a asp-action="Delete" asp-route-id="@r.Id" class="btn btn-danger btn-sm">Excluir</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

@@ -1,0 +1,21 @@
+@model ReceitasMVC.Models.Receita
+@{
+    ViewData["Title"] = "Confirmar Exclusão";
+}
+
+<h1>Confirmar Exclusão</h1>
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">@Model.Nome</h5>
+        <p class="card-text"><strong>Categoria:</strong> @Model.Categoria</p>
+        <p class="card-text"><strong>Ingredientes:</strong><br />@Model.Ingredientes</p>
+        <p class="card-text"><strong>Modo de Preparo:</strong><br />@Model.ModoPreparo</p>
+
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Confirmar Exclusão</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>

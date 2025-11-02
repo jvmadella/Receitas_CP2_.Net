@@ -1,0 +1,33 @@
+@model ReceitasMVC.Models.Receita
+@{
+    var action = ViewData["Action"] as string ?? "Create";
+    ViewData["Title"] = action == "Edit" ? "Editar Receita" : "Nova Receita";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<form asp-action="@action" method="post">
+    <input asp-for="Id" type="hidden" />
+    <div class="mb-3">
+        <label asp-for="Nome" class="form-label"></label>
+        <input asp-for="Nome" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Ingredientes" class="form-label"></label>
+        <textarea asp-for="Ingredientes" class="form-control" rows="3"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ModoPreparo" class="form-label"></label>
+        <textarea asp-for="ModoPreparo" class="form-control" rows="5"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Categoria" class="form-label"></label>
+        <select asp-for="Categoria" asp-items="Html.GetEnumSelectList<CategoriaReceita>()" class="form-select"></select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
